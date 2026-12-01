@@ -1,6 +1,7 @@
 import type { Product } from "@/racenroam/context/CartContext";
 import pitLaneSnapbackImg from "@/racenroam/assets/pit-lane-snapback.jpg";
 import pitLaneSnapbackV2Img from "@/racenroam/assets/pit-lane-snapback-v2.jpg";
+import logoSticker3inImg from "@/racenroam/assets/logo-sticker-3in.jpg";
 import teeLightGrey from "@/racenroam/assets/tee-light-grey.png";
 import teeGrey from "@/racenroam/assets/tee-grey.png";
 import teeOlive from "@/racenroam/assets/tee-olive.png";
@@ -73,5 +74,15 @@ export const PRODUCTS: Product[] = [
     badge: "NEW",
     icon: "hat",
     image: pitLaneSnapbackV2Img,
+  },
+  {
+    id: "logo-sticker-3in",
+    name: "RaceNRoam Logo Sticker — 3\" Round",
+    price: 3,
+    category: "Stickers",
+    badge: "FREE SHIPPING",
+    freeShipping: true,
+    icon: "sticker",
+    image: logoSticker3inImg,
   },
 ];

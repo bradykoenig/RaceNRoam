@@ -120,7 +120,9 @@ export const CheckoutDialog = () => {
     notes: "",
   });
 
-  const shipping = getShipping(form.shipping_country);
+  // Orders made up entirely of free-shipping items (stickers) ship at no cost.
+  const shippingFree = items.length > 0 && items.every((i) => i.freeShipping);
+  const shipping = shippingFree ? 0 : getShipping(form.shipping_country);
   const orderTotal = total + shipping;
   const isIntl = form.shipping_country !== "US";
 
@@ -264,9 +266,11 @@ export const CheckoutDialog = () => {
                 </div>
                 <div className="flex items-center justify-between font-tech text-xs text-grey-light">
                   <span className="tracking-[2px] uppercase">
-                    Shipping {isIntl && <span className="text-amber-400 ml-1">(International)</span>}
+                    Shipping {!shippingFree && isIntl && <span className="text-amber-400 ml-1">(International)</span>}
                   </span>
-                  <span className={isIntl ? "text-amber-400" : ""}>${shipping.toFixed(2)}</span>
+                  <span className={shippingFree ? "text-primary-bright" : isIntl ? "text-amber-400" : ""}>
+                    {shippingFree ? "FREE" : `$${shipping.toFixed(2)}`}
+                  </span>
                 </div>
                 {isIntl && (
                   <p className="font-tech text-[9px] tracking-[1px] text-grey-light">
