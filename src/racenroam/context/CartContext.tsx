@@ -8,6 +8,7 @@ export interface Product {
   badge?: string;
   stockNote?: string;
   soldOut?: boolean;
+  freeShipping?: boolean;
   icon: "shirt" | "hat" | "hoodie" | "sticker";
   sizes?: string[];
   image?: string;

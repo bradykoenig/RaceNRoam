@@ -62,7 +62,8 @@ export const CheckoutDialog = () => {
     }
     setSubmitting(true);
     try {
-      const shipping = 8;
+      // Carts made up entirely of free-shipping items (stickers) ship at no cost.
+      const shipping = items.every((i) => i.freeShipping) ? 0 : 8;
       const orderTotal = total + shipping;
       const note = `Order for ${parsed.data.customer_name} — ${items.map(i => `${i.quantity}x ${i.name}${i.size ? ` (${i.size})` : ""}`).join(", ")} + $${shipping.toFixed(2)} shipping`;
       const res = await fetch("/api/submit-order", {
